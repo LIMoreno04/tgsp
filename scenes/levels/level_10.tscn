@@ -5,12 +5,15 @@
 [ext_resource type="Script" uid="uid://cakmikmmduvo3" path="res://scripts/level/room_shell.gd" id="3_hvxp4"]
 [ext_resource type="PackedScene" uid="uid://d38ctwehqsiio" path="res://scenes/prefabs/structure.tscn" id="4_p7cwj"]
 [ext_resource type="PackedScene" uid="uid://prbqftumc4bt" path="res://scenes/prefabs/box.tscn" id="5_5db3f"]
-[ext_resource type="Script" uid="uid://cmmo5v2esadxy" path="res://scripts/objects/box.gd" id="6_hkd47"]
 [ext_resource type="PackedScene" uid="uid://bfoj6bh1nje5" path="res://scenes/prefabs/powerables/exit_door.tscn" id="6_hvxp4"]
+[ext_resource type="PackedScene" uid="uid://ddydvmksjpvpe" path="res://scenes/prefabs/powerables/door.tscn" id="6_ko8rk"]
 [ext_resource type="Script" uid="uid://c3lpk6otp7ahb" path="res://scripts/level/perspective_manager.gd" id="6_r3n8r"]
 [ext_resource type="Script" uid="uid://34nefn2ovu0c" path="res://scripts/level/projective_camera.gd" id="7_ko8rk"]
 [ext_resource type="PackedScene" uid="uid://bu0alvofbamij" path="res://scenes/prefabs/colliders_plane.tscn" id="8_gttrq"]
 [ext_resource type="PackedScene" uid="uid://khw8mus60h1c" path="res://scenes/prefabs/player.tscn" id="9_n3gcc"]
+[ext_resource type="PackedScene" uid="uid://d1bltup8wtbbj" path="res://scenes/prefabs/powerables/laser_receiver.tscn" id="10_5db3f"]
+[ext_resource type="PackedScene" uid="uid://c642hbaofr5wg" path="res://scenes/prefabs/powerables/wire.tscn" id="11_r3n8r"]
+[ext_resource type="PackedScene" uid="uid://cli7rmi42uttb" path="res://scenes/prefabs/powerables/laser_emitter.tscn" id="13_ko8rk"]
 
 [sub_resource type="Environment" id="Environment_idocv"]
 background_mode = 1
@@ -44,12 +47,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
 walkable = true
 is_floor = true
 cell = Vector3i(0, 1, 0)
-
-[node name="Box3" parent="Room/RoomShell/Floor" unique_id=359609626 instance=ExtResource("5_5db3f")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
-walkable = true
-is_floor = true
-cell = Vector3i(0, 2, 0)
 
 [node name="Box4" parent="Room/RoomShell/Floor" unique_id=1208989018 instance=ExtResource("5_5db3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3)
@@ -93,12 +90,6 @@ walkable = true
 is_floor = true
 cell = Vector3i(1, 1, 0)
 
-[node name="Box11" parent="Room/RoomShell/Floor" unique_id=2068761487 instance=ExtResource("5_5db3f")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 2)
-walkable = true
-is_floor = true
-cell = Vector3i(1, 2, 0)
-
 [node name="Box12" parent="Room/RoomShell/Floor" unique_id=78879846 instance=ExtResource("5_5db3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 3)
 walkable = true
@@ -135,28 +126,17 @@ walkable = true
 is_floor = true
 cell = Vector3i(2, 0, 0)
 
-[node name="Box18" parent="Room/RoomShell/Floor" unique_id=1811667739 instance=ExtResource("5_5db3f")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 1)
-walkable = true
-is_floor = true
-cell = Vector3i(2, 1, 0)
-
-[node name="Box19" parent="Room/RoomShell/Floor" unique_id=1336968647 instance=ExtResource("5_5db3f")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
-walkable = true
-is_floor = true
-cell = Vector3i(2, 2, 0)
+[node name="Door" parent="Room/RoomShell/Floor/Box17" unique_id=718444061 instance=ExtResource("6_ko8rk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1, 0.5)
+connects_pos_x = true
+connects_neg_x = true
+connects_neg_y = true
 
 [node name="Box20" parent="Room/RoomShell/Floor" unique_id=1417281057 instance=ExtResource("5_5db3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 3)
 walkable = true
 is_floor = true
 cell = Vector3i(2, 3, 0)
-
-[node name="ExitDoor" parent="Room/RoomShell/Floor/Box20" unique_id=559601785 instance=ExtResource("6_hvxp4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1, 0.5)
-edge = 3
-always_open = true
 
 [node name="Box21" parent="Room/RoomShell/Floor" unique_id=112904099 instance=ExtResource("5_5db3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 4)
@@ -278,12 +258,6 @@ walkable = true
 is_floor = true
 cell = Vector3i(4, 7, 0)
 
-[node name="Box41" parent="Room/RoomShell/Floor" unique_id=1789425959 instance=ExtResource("5_5db3f")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 0)
-walkable = true
-is_floor = true
-cell = Vector3i(5, 0, 0)
-
 [node name="Box42" parent="Room/RoomShell/Floor" unique_id=73738537 instance=ExtResource("5_5db3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 1)
 walkable = true
@@ -326,18 +300,6 @@ walkable = true
 is_floor = true
 cell = Vector3i(5, 7, 0)
 
-[node name="Box49" parent="Room/RoomShell/Floor" unique_id=962851793 instance=ExtResource("5_5db3f")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)
-walkable = true
-is_floor = true
-cell = Vector3i(6, 0, 0)
-
-[node name="Box50" parent="Room/RoomShell/Floor" unique_id=1443877963 instance=ExtResource("5_5db3f")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 1)
-walkable = true
-is_floor = true
-cell = Vector3i(6, 1, 0)
-
 [node name="Box51" parent="Room/RoomShell/Floor" unique_id=1247534021 instance=ExtResource("5_5db3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 2)
 walkable = true
@@ -373,18 +335,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 7)
 walkable = true
 is_floor = true
 cell = Vector3i(6, 7, 0)
-
-[node name="Box57" parent="Room/RoomShell/Floor" unique_id=1078816238 instance=ExtResource("5_5db3f")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 0)
-walkable = true
-is_floor = true
-cell = Vector3i(7, 0, 0)
-
-[node name="Box58" parent="Room/RoomShell/Floor" unique_id=799685165 instance=ExtResource("5_5db3f")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 1)
-walkable = true
-is_floor = true
-cell = Vector3i(7, 1, 0)
 
 [node name="Box59" parent="Room/RoomShell/Floor" unique_id=714826811 instance=ExtResource("5_5db3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 2)
@@ -422,313 +372,280 @@ walkable = true
 is_floor = true
 cell = Vector3i(7, 7, 0)
 
-[node name="Box65" type="Node3D" parent="Room/RoomShell/Floor" unique_id=1718217093 instance=ExtResource("5_5db3f")]
+[node name="Box65" parent="Room/RoomShell/Floor" unique_id=1718217093 instance=ExtResource("5_5db3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 8)
-script = ExtResource("6_hkd47")
 walkable = true
 is_floor = true
 cell = Vector3i(0, 8, 0)
 
-[node name="Box66" type="Node3D" parent="Room/RoomShell/Floor" unique_id=508914442 instance=ExtResource("5_5db3f")]
+[node name="Box66" parent="Room/RoomShell/Floor" unique_id=508914442 instance=ExtResource("5_5db3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 8)
-script = ExtResource("6_hkd47")
 walkable = true
 is_floor = true
 cell = Vector3i(1, 8, 0)
 
-[node name="Box67" type="Node3D" parent="Room/RoomShell/Floor" unique_id=1532324316 instance=ExtResource("5_5db3f")]
+[node name="Box67" parent="Room/RoomShell/Floor" unique_id=1532324316 instance=ExtResource("5_5db3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 8)
-script = ExtResource("6_hkd47")
 walkable = true
 is_floor = true
 cell = Vector3i(2, 8, 0)
 
-[node name="Box68" type="Node3D" parent="Room/RoomShell/Floor" unique_id=1032765883 instance=ExtResource("5_5db3f")]
+[node name="Box68" parent="Room/RoomShell/Floor" unique_id=1032765883 instance=ExtResource("5_5db3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 8)
-script = ExtResource("6_hkd47")
 walkable = true
 is_floor = true
 cell = Vector3i(3, 8, 0)
 
-[node name="Box69" type="Node3D" parent="Room/RoomShell/Floor" unique_id=1461203969 instance=ExtResource("5_5db3f")]
+[node name="Box69" parent="Room/RoomShell/Floor" unique_id=1461203969 instance=ExtResource("5_5db3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 8)
-script = ExtResource("6_hkd47")
 walkable = true
 is_floor = true
 cell = Vector3i(4, 8, 0)
 
-[node name="Box70" type="Node3D" parent="Room/RoomShell/Floor" unique_id=1041576918 instance=ExtResource("5_5db3f")]
+[node name="Box70" parent="Room/RoomShell/Floor" unique_id=1041576918 instance=ExtResource("5_5db3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 8)
-script = ExtResource("6_hkd47")
 walkable = true
 is_floor = true
 cell = Vector3i(5, 8, 0)
 
-[node name="Box71" type="Node3D" parent="Room/RoomShell/Floor" unique_id=2014655410 instance=ExtResource("5_5db3f")]
+[node name="Box71" parent="Room/RoomShell/Floor" unique_id=2014655410 instance=ExtResource("5_5db3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 8)
-script = ExtResource("6_hkd47")
 walkable = true
 is_floor = true
 cell = Vector3i(6, 8, 0)
 
-[node name="Box72" type="Node3D" parent="Room/RoomShell/Floor" unique_id=1667818908 instance=ExtResource("5_5db3f")]
+[node name="Box72" parent="Room/RoomShell/Floor" unique_id=1667818908 instance=ExtResource("5_5db3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 8)
-script = ExtResource("6_hkd47")
 walkable = true
 is_floor = true
 cell = Vector3i(7, 8, 0)
 
-[node name="Box73" type="Node3D" parent="Room/RoomShell/Floor" unique_id=412704075 instance=ExtResource("5_5db3f")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 0)
-script = ExtResource("6_hkd47")
-walkable = true
-is_floor = true
-cell = Vector3i(8, 0, 0)
-
-[node name="Box74" type="Node3D" parent="Room/RoomShell/Floor" unique_id=845282337 instance=ExtResource("5_5db3f")]
+[node name="Box74" parent="Room/RoomShell/Floor" unique_id=845282337 instance=ExtResource("5_5db3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 1)
-script = ExtResource("6_hkd47")
 walkable = true
 is_floor = true
 cell = Vector3i(8, 1, 0)
 
-[node name="Box75" type="Node3D" parent="Room/RoomShell/Floor" unique_id=2100477914 instance=ExtResource("5_5db3f")]
+[node name="Box75" parent="Room/RoomShell/Floor" unique_id=2100477914 instance=ExtResource("5_5db3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 2)
-script = ExtResource("6_hkd47")
 walkable = true
 is_floor = true
 cell = Vector3i(8, 2, 0)
 
-[node name="Box76" type="Node3D" parent="Room/RoomShell/Floor" unique_id=1922119471 instance=ExtResource("5_5db3f")]
+[node name="Box76" parent="Room/RoomShell/Floor" unique_id=1922119471 instance=ExtResource("5_5db3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 3)
-script = ExtResource("6_hkd47")
 walkable = true
 is_floor = true
 cell = Vector3i(8, 3, 0)
 
-[node name="Box77" type="Node3D" parent="Room/RoomShell/Floor" unique_id=191291744 instance=ExtResource("5_5db3f")]
+[node name="Box77" parent="Room/RoomShell/Floor" unique_id=191291744 instance=ExtResource("5_5db3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 4)
-script = ExtResource("6_hkd47")
 walkable = true
 is_floor = true
 cell = Vector3i(8, 4, 0)
 
-[node name="Box78" type="Node3D" parent="Room/RoomShell/Floor" unique_id=664964560 instance=ExtResource("5_5db3f")]
+[node name="Box78" parent="Room/RoomShell/Floor" unique_id=664964560 instance=ExtResource("5_5db3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 5)
-script = ExtResource("6_hkd47")
 walkable = true
 is_floor = true
 cell = Vector3i(8, 5, 0)
 
-[node name="Box79" type="Node3D" parent="Room/RoomShell/Floor" unique_id=1810524290 instance=ExtResource("5_5db3f")]
+[node name="Box79" parent="Room/RoomShell/Floor" unique_id=1810524290 instance=ExtResource("5_5db3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 6)
-script = ExtResource("6_hkd47")
 walkable = true
 is_floor = true
 cell = Vector3i(8, 6, 0)
 
-[node name="Box80" type="Node3D" parent="Room/RoomShell/Floor" unique_id=1927823552 instance=ExtResource("5_5db3f")]
+[node name="Box80" parent="Room/RoomShell/Floor" unique_id=1927823552 instance=ExtResource("5_5db3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 7)
-script = ExtResource("6_hkd47")
 walkable = true
 is_floor = true
 cell = Vector3i(8, 7, 0)
 
-[node name="Box81" type="Node3D" parent="Room/RoomShell/Floor" unique_id=91996461 instance=ExtResource("5_5db3f")]
+[node name="Box81" parent="Room/RoomShell/Floor" unique_id=91996461 instance=ExtResource("5_5db3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 8)
-script = ExtResource("6_hkd47")
 walkable = true
 is_floor = true
 cell = Vector3i(8, 8, 0)
 
-[node name="Box82" type="Node3D" parent="Room/RoomShell/Floor" unique_id=1856823017 instance=ExtResource("5_5db3f")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 0)
-script = ExtResource("6_hkd47")
-walkable = true
-is_floor = true
-cell = Vector3i(9, 0, 0)
-
-[node name="Box83" type="Node3D" parent="Room/RoomShell/Floor" unique_id=1268563703 instance=ExtResource("5_5db3f")]
+[node name="Box83" parent="Room/RoomShell/Floor" unique_id=1268563703 instance=ExtResource("5_5db3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 1)
-script = ExtResource("6_hkd47")
 walkable = true
 is_floor = true
 cell = Vector3i(9, 1, 0)
 
-[node name="Box84" type="Node3D" parent="Room/RoomShell/Floor" unique_id=1178875251 instance=ExtResource("5_5db3f")]
+[node name="Box84" parent="Room/RoomShell/Floor" unique_id=1178875251 instance=ExtResource("5_5db3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 2)
-script = ExtResource("6_hkd47")
 walkable = true
 is_floor = true
 cell = Vector3i(9, 2, 0)
 
-[node name="Box85" type="Node3D" parent="Room/RoomShell/Floor" unique_id=524556199 instance=ExtResource("5_5db3f")]
+[node name="Box85" parent="Room/RoomShell/Floor" unique_id=524556199 instance=ExtResource("5_5db3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 3)
-script = ExtResource("6_hkd47")
 walkable = true
 is_floor = true
 cell = Vector3i(9, 3, 0)
 
-[node name="Box86" type="Node3D" parent="Room/RoomShell/Floor" unique_id=1590360354 instance=ExtResource("5_5db3f")]
+[node name="Box86" parent="Room/RoomShell/Floor" unique_id=1590360354 instance=ExtResource("5_5db3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 4)
-script = ExtResource("6_hkd47")
 walkable = true
 is_floor = true
 cell = Vector3i(9, 4, 0)
 
-[node name="Box87" type="Node3D" parent="Room/RoomShell/Floor" unique_id=737003987 instance=ExtResource("5_5db3f")]
+[node name="Box87" parent="Room/RoomShell/Floor" unique_id=737003987 instance=ExtResource("5_5db3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 5)
-script = ExtResource("6_hkd47")
 walkable = true
 is_floor = true
 cell = Vector3i(9, 5, 0)
 
-[node name="Box88" type="Node3D" parent="Room/RoomShell/Floor" unique_id=1112195997 instance=ExtResource("5_5db3f")]
+[node name="Box88" parent="Room/RoomShell/Floor" unique_id=1112195997 instance=ExtResource("5_5db3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 6)
-script = ExtResource("6_hkd47")
 walkable = true
 is_floor = true
 cell = Vector3i(9, 6, 0)
 
-[node name="Box89" type="Node3D" parent="Room/RoomShell/Floor" unique_id=998832235 instance=ExtResource("5_5db3f")]
+[node name="Box89" parent="Room/RoomShell/Floor" unique_id=998832235 instance=ExtResource("5_5db3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 7)
-script = ExtResource("6_hkd47")
 walkable = true
 is_floor = true
 cell = Vector3i(9, 7, 0)
 
-[node name="Box90" type="Node3D" parent="Room/RoomShell/Floor" unique_id=1660301601 instance=ExtResource("5_5db3f")]
+[node name="Box90" parent="Room/RoomShell/Floor" unique_id=1660301601 instance=ExtResource("5_5db3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 8)
-script = ExtResource("6_hkd47")
 walkable = true
 is_floor = true
 cell = Vector3i(9, 8, 0)
 
-[node name="Box91" type="Node3D" parent="Room/RoomShell/Floor" unique_id=764365287 instance=ExtResource("5_5db3f")]
+[node name="Box91" parent="Room/RoomShell/Floor" unique_id=764365287 instance=ExtResource("5_5db3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 0)
-script = ExtResource("6_hkd47")
 walkable = true
 is_floor = true
 cell = Vector3i(10, 0, 0)
 
-[node name="Box92" type="Node3D" parent="Room/RoomShell/Floor" unique_id=779308120 instance=ExtResource("5_5db3f")]
+[node name="Box92" parent="Room/RoomShell/Floor" unique_id=779308120 instance=ExtResource("5_5db3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 1)
-script = ExtResource("6_hkd47")
 walkable = true
 is_floor = true
 cell = Vector3i(10, 1, 0)
 
-[node name="Box93" type="Node3D" parent="Room/RoomShell/Floor" unique_id=2141684651 instance=ExtResource("5_5db3f")]
+[node name="Box93" parent="Room/RoomShell/Floor" unique_id=2141684651 instance=ExtResource("5_5db3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 2)
-script = ExtResource("6_hkd47")
 walkable = true
 is_floor = true
 cell = Vector3i(10, 2, 0)
 
-[node name="Box94" type="Node3D" parent="Room/RoomShell/Floor" unique_id=1826825706 instance=ExtResource("5_5db3f")]
+[node name="Box94" parent="Room/RoomShell/Floor" unique_id=1826825706 instance=ExtResource("5_5db3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 3)
-script = ExtResource("6_hkd47")
 walkable = true
 is_floor = true
 cell = Vector3i(10, 3, 0)
 
-[node name="Box95" type="Node3D" parent="Room/RoomShell/Floor" unique_id=98800229 instance=ExtResource("5_5db3f")]
+[node name="Box95" parent="Room/RoomShell/Floor" unique_id=98800229 instance=ExtResource("5_5db3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 4)
-script = ExtResource("6_hkd47")
 walkable = true
 is_floor = true
 cell = Vector3i(10, 4, 0)
 
-[node name="Box96" type="Node3D" parent="Room/RoomShell/Floor" unique_id=1895044424 instance=ExtResource("5_5db3f")]
+[node name="Box96" parent="Room/RoomShell/Floor" unique_id=1895044424 instance=ExtResource("5_5db3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 5)
-script = ExtResource("6_hkd47")
 walkable = true
 is_floor = true
 cell = Vector3i(10, 5, 0)
 
-[node name="Box97" type="Node3D" parent="Room/RoomShell/Floor" unique_id=827851305 instance=ExtResource("5_5db3f")]
+[node name="Box97" parent="Room/RoomShell/Floor" unique_id=827851305 instance=ExtResource("5_5db3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 6)
-script = ExtResource("6_hkd47")
 walkable = true
 is_floor = true
 cell = Vector3i(10, 6, 0)
 
-[node name="Box98" type="Node3D" parent="Room/RoomShell/Floor" unique_id=1124536887 instance=ExtResource("5_5db3f")]
+[node name="Box98" parent="Room/RoomShell/Floor" unique_id=1124536887 instance=ExtResource("5_5db3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 7)
-script = ExtResource("6_hkd47")
 walkable = true
 is_floor = true
 cell = Vector3i(10, 7, 0)
 
-[node name="Box99" type="Node3D" parent="Room/RoomShell/Floor" unique_id=2028599909 instance=ExtResource("5_5db3f")]
+[node name="Box99" parent="Room/RoomShell/Floor" unique_id=2028599909 instance=ExtResource("5_5db3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 8)
-script = ExtResource("6_hkd47")
 walkable = true
 is_floor = true
 cell = Vector3i(10, 8, 0)
 
-[node name="Box100" type="Node3D" parent="Room/RoomShell/Floor" unique_id=1933713873 instance=ExtResource("5_5db3f")]
+[node name="Box100" parent="Room/RoomShell/Floor" unique_id=1933713873 instance=ExtResource("5_5db3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, 0)
-script = ExtResource("6_hkd47")
 walkable = true
 is_floor = true
 cell = Vector3i(11, 0, 0)
 
-[node name="Box101" type="Node3D" parent="Room/RoomShell/Floor" unique_id=1445578566 instance=ExtResource("5_5db3f")]
+[node name="Box101" parent="Room/RoomShell/Floor" unique_id=1445578566 instance=ExtResource("5_5db3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, 1)
-script = ExtResource("6_hkd47")
 walkable = true
 is_floor = true
 cell = Vector3i(11, 1, 0)
 
-[node name="Box102" type="Node3D" parent="Room/RoomShell/Floor" unique_id=1618963522 instance=ExtResource("5_5db3f")]
+[node name="Wire" parent="Room/RoomShell/Floor/Box101" unique_id=656101389 instance=ExtResource("11_r3n8r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.5, 0.5)
+face = 2
+connects_pos_y = true
+connects_neg_y = true
+
+[node name="Box102" parent="Room/RoomShell/Floor" unique_id=1618963522 instance=ExtResource("5_5db3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, 2)
-script = ExtResource("6_hkd47")
 walkable = true
 is_floor = true
 cell = Vector3i(11, 2, 0)
 
-[node name="Box103" type="Node3D" parent="Room/RoomShell/Floor" unique_id=1779132419 instance=ExtResource("5_5db3f")]
+[node name="Wire" parent="Room/RoomShell/Floor/Box102" unique_id=1834859089 instance=ExtResource("11_r3n8r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.5, 0.5)
+face = 2
+connects_pos_y = true
+connects_neg_y = true
+
+[node name="Box103" parent="Room/RoomShell/Floor" unique_id=1779132419 instance=ExtResource("5_5db3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, 3)
-script = ExtResource("6_hkd47")
 walkable = true
 is_floor = true
 cell = Vector3i(11, 3, 0)
 
-[node name="Box104" type="Node3D" parent="Room/RoomShell/Floor" unique_id=458898955 instance=ExtResource("5_5db3f")]
+[node name="Wire" parent="Room/RoomShell/Floor/Box103" unique_id=1433539994 instance=ExtResource("11_r3n8r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.5, 0.5)
+face = 2
+connects_neg_y = true
+
+[node name="Box104" parent="Room/RoomShell/Floor" unique_id=458898955 instance=ExtResource("5_5db3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, 4)
-script = ExtResource("6_hkd47")
 walkable = true
 is_floor = true
 cell = Vector3i(11, 4, 0)
 
-[node name="Box105" type="Node3D" parent="Room/RoomShell/Floor" unique_id=738705360 instance=ExtResource("5_5db3f")]
+[node name="Box105" parent="Room/RoomShell/Floor" unique_id=738705360 instance=ExtResource("5_5db3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, 5)
-script = ExtResource("6_hkd47")
 walkable = true
 is_floor = true
 cell = Vector3i(11, 5, 0)
 
-[node name="Box106" type="Node3D" parent="Room/RoomShell/Floor" unique_id=1321956582 instance=ExtResource("5_5db3f")]
+[node name="Box106" parent="Room/RoomShell/Floor" unique_id=1321956582 instance=ExtResource("5_5db3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, 6)
-script = ExtResource("6_hkd47")
 walkable = true
 is_floor = true
 cell = Vector3i(11, 6, 0)
 
-[node name="Box107" type="Node3D" parent="Room/RoomShell/Floor" unique_id=1436000179 instance=ExtResource("5_5db3f")]
+[node name="Door" parent="Room/RoomShell/Floor/Box106" unique_id=2069915212 instance=ExtResource("6_ko8rk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1, 0.5)
+edge = 3
+connects_pos_x = true
+connects_neg_x = true
+connects_pos_y = true
+connects_neg_y = true
+
+[node name="Box107" parent="Room/RoomShell/Floor" unique_id=1436000179 instance=ExtResource("5_5db3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, 7)
-script = ExtResource("6_hkd47")
 walkable = true
 is_floor = true
 cell = Vector3i(11, 7, 0)
 
-[node name="Box108" type="Node3D" parent="Room/RoomShell/Floor" unique_id=1356817863 instance=ExtResource("5_5db3f")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, 8)
-script = ExtResource("6_hkd47")
-walkable = true
-is_floor = true
-cell = Vector3i(11, 8, 0)
+[node name="Wire" parent="Room/RoomShell/Floor/Box107" unique_id=1252154467 instance=ExtResource("11_r3n8r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1, 0.5)
+connects_neg_y = true
 
 [node name="WallX" parent="Room/RoomShell" unique_id=1695525665 instance=ExtResource("4_p7cwj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -1, -1)
@@ -913,27 +830,23 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 8)
 is_wall = true
 cell = Vector3i(0, 8, 3)
 
-[node name="Box37" type="Node3D" parent="Room/RoomShell/WallX" unique_id=795930245 instance=ExtResource("5_5db3f")]
+[node name="Box37" parent="Room/RoomShell/WallX" unique_id=795930245 instance=ExtResource("5_5db3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 9)
-script = ExtResource("6_hkd47")
 is_wall = true
 cell = Vector3i(0, 9, 0)
 
-[node name="Box38" type="Node3D" parent="Room/RoomShell/WallX" unique_id=1110519043 instance=ExtResource("5_5db3f")]
+[node name="Box38" parent="Room/RoomShell/WallX" unique_id=1110519043 instance=ExtResource("5_5db3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 9)
-script = ExtResource("6_hkd47")
 is_wall = true
 cell = Vector3i(0, 9, 1)
 
-[node name="Box39" type="Node3D" parent="Room/RoomShell/WallX" unique_id=1596182458 instance=ExtResource("5_5db3f")]
+[node name="Box39" parent="Room/RoomShell/WallX" unique_id=1596182458 instance=ExtResource("5_5db3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 9)
-script = ExtResource("6_hkd47")
 is_wall = true
 cell = Vector3i(0, 9, 2)
 
-[node name="Box40" type="Node3D" parent="Room/RoomShell/WallX" unique_id=1053312806 instance=ExtResource("5_5db3f")]
+[node name="Box40" parent="Room/RoomShell/WallX" unique_id=1053312806 instance=ExtResource("5_5db3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 9)
-script = ExtResource("6_hkd47")
 is_wall = true
 cell = Vector3i(0, 9, 3)
 
@@ -1100,99 +1013,83 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 3, 0)
 is_wall = true
 cell = Vector3i(7, 0, 3)
 
-[node name="Box33" type="Node3D" parent="Room/RoomShell/WallY" unique_id=1926398385 instance=ExtResource("5_5db3f")]
+[node name="Box33" parent="Room/RoomShell/WallY" unique_id=1926398385 instance=ExtResource("5_5db3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 0)
-script = ExtResource("6_hkd47")
 is_wall = true
 cell = Vector3i(8, 0, 0)
 
-[node name="Box34" type="Node3D" parent="Room/RoomShell/WallY" unique_id=1498466394 instance=ExtResource("5_5db3f")]
+[node name="Box34" parent="Room/RoomShell/WallY" unique_id=1498466394 instance=ExtResource("5_5db3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1, 0)
-script = ExtResource("6_hkd47")
 is_wall = true
 cell = Vector3i(8, 0, 1)
 
-[node name="Box35" type="Node3D" parent="Room/RoomShell/WallY" unique_id=653784761 instance=ExtResource("5_5db3f")]
+[node name="Box35" parent="Room/RoomShell/WallY" unique_id=653784761 instance=ExtResource("5_5db3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 2, 0)
-script = ExtResource("6_hkd47")
 is_wall = true
 cell = Vector3i(8, 0, 2)
 
-[node name="Box36" type="Node3D" parent="Room/RoomShell/WallY" unique_id=3772021 instance=ExtResource("5_5db3f")]
+[node name="Box36" parent="Room/RoomShell/WallY" unique_id=3772021 instance=ExtResource("5_5db3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 3, 0)
-script = ExtResource("6_hkd47")
 is_wall = true
 cell = Vector3i(8, 0, 3)
 
-[node name="Box37" type="Node3D" parent="Room/RoomShell/WallY" unique_id=1957249131 instance=ExtResource("5_5db3f")]
+[node name="Box37" parent="Room/RoomShell/WallY" unique_id=1957249131 instance=ExtResource("5_5db3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 0)
-script = ExtResource("6_hkd47")
 is_wall = true
 cell = Vector3i(9, 0, 0)
 
-[node name="Box38" type="Node3D" parent="Room/RoomShell/WallY" unique_id=1445855510 instance=ExtResource("5_5db3f")]
+[node name="Box38" parent="Room/RoomShell/WallY" unique_id=1445855510 instance=ExtResource("5_5db3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 1, 0)
-script = ExtResource("6_hkd47")
 is_wall = true
 cell = Vector3i(9, 0, 1)
 
-[node name="Box39" type="Node3D" parent="Room/RoomShell/WallY" unique_id=1412788186 instance=ExtResource("5_5db3f")]
+[node name="Box39" parent="Room/RoomShell/WallY" unique_id=1412788186 instance=ExtResource("5_5db3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 2, 0)
-script = ExtResource("6_hkd47")
 is_wall = true
 cell = Vector3i(9, 0, 2)
 
-[node name="Box40" type="Node3D" parent="Room/RoomShell/WallY" unique_id=485650274 instance=ExtResource("5_5db3f")]
+[node name="Box40" parent="Room/RoomShell/WallY" unique_id=485650274 instance=ExtResource("5_5db3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 3, 0)
-script = ExtResource("6_hkd47")
 is_wall = true
 cell = Vector3i(9, 0, 3)
 
-[node name="Box41" type="Node3D" parent="Room/RoomShell/WallY" unique_id=1596360747 instance=ExtResource("5_5db3f")]
+[node name="Box41" parent="Room/RoomShell/WallY" unique_id=1596360747 instance=ExtResource("5_5db3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 0)
-script = ExtResource("6_hkd47")
 is_wall = true
 cell = Vector3i(10, 0, 0)
 
-[node name="Box42" type="Node3D" parent="Room/RoomShell/WallY" unique_id=1228595574 instance=ExtResource("5_5db3f")]
+[node name="Box42" parent="Room/RoomShell/WallY" unique_id=1228595574 instance=ExtResource("5_5db3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 1, 0)
-script = ExtResource("6_hkd47")
 is_wall = true
 cell = Vector3i(10, 0, 1)
 
-[node name="Box43" type="Node3D" parent="Room/RoomShell/WallY" unique_id=1230131044 instance=ExtResource("5_5db3f")]
+[node name="Box43" parent="Room/RoomShell/WallY" unique_id=1230131044 instance=ExtResource("5_5db3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 2, 0)
-script = ExtResource("6_hkd47")
 is_wall = true
 cell = Vector3i(10, 0, 2)
 
-[node name="Box44" type="Node3D" parent="Room/RoomShell/WallY" unique_id=20239867 instance=ExtResource("5_5db3f")]
+[node name="Box44" parent="Room/RoomShell/WallY" unique_id=20239867 instance=ExtResource("5_5db3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 3, 0)
-script = ExtResource("6_hkd47")
 is_wall = true
 cell = Vector3i(10, 0, 3)
 
-[node name="Box45" type="Node3D" parent="Room/RoomShell/WallY" unique_id=1687652558 instance=ExtResource("5_5db3f")]
+[node name="Box45" parent="Room/RoomShell/WallY" unique_id=1687652558 instance=ExtResource("5_5db3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, 0)
-script = ExtResource("6_hkd47")
 is_wall = true
 cell = Vector3i(11, 0, 0)
 
-[node name="Box46" type="Node3D" parent="Room/RoomShell/WallY" unique_id=1122354854 instance=ExtResource("5_5db3f")]
+[node name="Box46" parent="Room/RoomShell/WallY" unique_id=1122354854 instance=ExtResource("5_5db3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 1, 0)
-script = ExtResource("6_hkd47")
 is_wall = true
 cell = Vector3i(11, 0, 1)
 
-[node name="Box47" type="Node3D" parent="Room/RoomShell/WallY" unique_id=2096266541 instance=ExtResource("5_5db3f")]
+[node name="Box47" parent="Room/RoomShell/WallY" unique_id=2096266541 instance=ExtResource("5_5db3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 2, 0)
-script = ExtResource("6_hkd47")
 is_wall = true
 cell = Vector3i(11, 0, 2)
 
-[node name="Box48" type="Node3D" parent="Room/RoomShell/WallY" unique_id=658197239 instance=ExtResource("5_5db3f")]
+[node name="Box48" parent="Room/RoomShell/WallY" unique_id=658197239 instance=ExtResource("5_5db3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 3, 0)
-script = ExtResource("6_hkd47")
 is_wall = true
 cell = Vector3i(11, 0, 3)
 
@@ -1200,10 +1097,10 @@ cell = Vector3i(11, 0, 3)
 script = ExtResource("6_r3n8r")
 
 [node name="ProjectiveCamera" type="Camera3D" parent="Room" unique_id=1009092304 node_paths=PackedStringArray("light")]
-transform = Transform3D(0.70710677, -0.3535534, 0.61237246, 0, 0.86602545, 0.50000006, -0.70710677, -0.3535534, 0.61237246, 67.23724, 51.500008, 65.73724)
+transform = Transform3D(0.70710677, -0.3535534, 0.61237246, 0, 0.86602545, 0.50000006, -0.70710677, -0.3535534, 0.61237246, 67.73724, 54.000008, 65.73724)
 projection = 1
 current = true
-size = 18.702974
+size = 19.516146
 script = ExtResource("7_ko8rk")
 light = NodePath("../../Sun")
 
@@ -1211,6 +1108,1084 @@ light = NodePath("../../Sun")
 
 [node name="Player" parent="Room/CollidersPlane" unique_id=1121856134 node_paths=PackedStringArray("camera") instance=ExtResource("9_n3gcc")]
 camera = NodePath("../../ProjectiveCamera")
+
+[node name="Walkable" parent="Room" unique_id=801316719 instance=ExtResource("4_p7cwj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 1, 0)
+dimensions = Vector3i(1, 1, 3)
+cell = Vector3i(7, 0, 1)
+
+[node name="Box2" parent="Room/Walkable" unique_id=1224804571 instance=ExtResource("5_5db3f")]
+
+[node name="Box3" parent="Room/Walkable" unique_id=2142290249 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+cell = Vector3i(0, 0, 1)
+
+[node name="LaserReceiver" parent="Room/Walkable/Box3" unique_id=532264207 instance=ExtResource("10_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.5, 1)
+face = 4
+connects_pos_x = true
+
+[node name="Wire" parent="Room/Walkable/Box3" unique_id=1801396954 instance=ExtResource("11_r3n8r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.5, 0.5)
+face = 2
+connects_pos_y = true
+connects_up = true
+
+[node name="Box4" parent="Room/Walkable" unique_id=1540910138 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+walkable = true
+cell = Vector3i(0, 0, 2)
+
+[node name="ExitDoor" parent="Room/Walkable/Box4" unique_id=559601785 instance=ExtResource("6_hvxp4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1, 0.5)
+edge = 3
+connects_pos_x = true
+connects_neg_x = true
+connects_pos_y = true
+connects_neg_y = true
+
+[node name="Wire" parent="Room/Walkable/Box4" unique_id=1624472862 instance=ExtResource("11_r3n8r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.5, 0.5)
+face = 2
+connects_up = true
+connects_down = true
+
+[node name="Walkable2" parent="Room" unique_id=1215148114 instance=ExtResource("4_p7cwj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, -1, 1)
+cell = Vector3i(7, 1, -1)
+
+[node name="Box" parent="Room/Walkable2" unique_id=772596493 instance=ExtResource("5_5db3f")]
+walkable = true
+
+[node name="Walkable3" parent="Room" unique_id=1351741270 instance=ExtResource("4_p7cwj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, -1, 1)
+cell = Vector3i(6, 1, -1)
+
+[node name="Box" parent="Room/Walkable3" unique_id=365470751 instance=ExtResource("5_5db3f")]
+walkable = true
+
+[node name="Wall" parent="Room" unique_id=1295630506 instance=ExtResource("4_p7cwj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 3, -1)
+dimensions = Vector3i(1, 10, 5)
+cell = Vector3i(-1, -1, 3)
+
+[node name="Box" parent="Room/Wall" unique_id=166512931 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 9)
+is_wall = true
+cell = Vector3i(0, 9, 0)
+
+[node name="Box2" parent="Room/Wall" unique_id=88586185 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 9)
+is_wall = true
+cell = Vector3i(0, 9, 1)
+
+[node name="Box3" parent="Room/Wall" unique_id=1081608866 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 9)
+is_wall = true
+cell = Vector3i(0, 9, 2)
+
+[node name="Box4" parent="Room/Wall" unique_id=1672295282 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 9)
+is_wall = true
+cell = Vector3i(0, 9, 3)
+
+[node name="Box5" parent="Room/Wall" unique_id=1895286660 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 9)
+is_wall = true
+cell = Vector3i(0, 9, 4)
+
+[node name="Box6" parent="Room/Wall" unique_id=1516516427 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 8)
+is_wall = true
+cell = Vector3i(0, 8, 0)
+
+[node name="Box7" parent="Room/Wall" unique_id=1738204430 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 8)
+is_wall = true
+cell = Vector3i(0, 8, 1)
+
+[node name="Box8" parent="Room/Wall" unique_id=1600909452 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 8)
+is_wall = true
+cell = Vector3i(0, 8, 2)
+
+[node name="Box9" parent="Room/Wall" unique_id=1802376535 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 8)
+is_wall = true
+cell = Vector3i(0, 8, 3)
+
+[node name="Box10" parent="Room/Wall" unique_id=1901988453 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 8)
+is_wall = true
+cell = Vector3i(0, 8, 4)
+
+[node name="Box11" parent="Room/Wall" unique_id=583670584 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 7)
+is_wall = true
+cell = Vector3i(0, 7, 0)
+
+[node name="Box12" parent="Room/Wall" unique_id=253214689 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 7)
+is_wall = true
+cell = Vector3i(0, 7, 1)
+
+[node name="Box13" parent="Room/Wall" unique_id=317594956 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 7)
+is_wall = true
+cell = Vector3i(0, 7, 2)
+
+[node name="Box14" parent="Room/Wall" unique_id=1846417201 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 7)
+is_wall = true
+cell = Vector3i(0, 7, 3)
+
+[node name="Box15" parent="Room/Wall" unique_id=43027531 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 7)
+is_wall = true
+cell = Vector3i(0, 7, 4)
+
+[node name="Box16" parent="Room/Wall" unique_id=679171535 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6)
+is_wall = true
+cell = Vector3i(0, 6, 0)
+
+[node name="Box17" parent="Room/Wall" unique_id=72656412 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 6)
+is_wall = true
+cell = Vector3i(0, 6, 1)
+
+[node name="Box18" parent="Room/Wall" unique_id=1241768449 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 6)
+is_wall = true
+cell = Vector3i(0, 6, 2)
+
+[node name="Box19" parent="Room/Wall" unique_id=987923014 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 6)
+is_wall = true
+cell = Vector3i(0, 6, 3)
+
+[node name="Box20" parent="Room/Wall" unique_id=1967919854 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 6)
+is_wall = true
+cell = Vector3i(0, 6, 4)
+
+[node name="Box21" parent="Room/Wall" unique_id=1064455462 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5)
+is_wall = true
+cell = Vector3i(0, 5, 0)
+
+[node name="Box22" parent="Room/Wall" unique_id=242155776 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 5)
+is_wall = true
+cell = Vector3i(0, 5, 1)
+
+[node name="Box23" parent="Room/Wall" unique_id=778404171 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 5)
+is_wall = true
+cell = Vector3i(0, 5, 2)
+
+[node name="Box24" parent="Room/Wall" unique_id=884089169 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 5)
+is_wall = true
+cell = Vector3i(0, 5, 3)
+
+[node name="Box25" parent="Room/Wall" unique_id=1788756897 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 5)
+is_wall = true
+cell = Vector3i(0, 5, 4)
+
+[node name="Box26" parent="Room/Wall" unique_id=469503714 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
+is_wall = true
+cell = Vector3i(0, 4, 0)
+
+[node name="Box27" parent="Room/Wall" unique_id=490370466 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 4)
+is_wall = true
+cell = Vector3i(0, 4, 1)
+
+[node name="Box28" parent="Room/Wall" unique_id=12372547 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 4)
+is_wall = true
+cell = Vector3i(0, 4, 2)
+
+[node name="Box29" parent="Room/Wall" unique_id=397761298 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 4)
+is_wall = true
+cell = Vector3i(0, 4, 3)
+
+[node name="Box30" parent="Room/Wall" unique_id=909662772 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 4)
+is_wall = true
+cell = Vector3i(0, 4, 4)
+
+[node name="Box31" parent="Room/Wall" unique_id=289864930 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3)
+is_wall = true
+cell = Vector3i(0, 3, 0)
+
+[node name="Box32" parent="Room/Wall" unique_id=754018516 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 3)
+is_wall = true
+cell = Vector3i(0, 3, 1)
+
+[node name="Box33" parent="Room/Wall" unique_id=1400774319 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 3)
+is_wall = true
+cell = Vector3i(0, 3, 2)
+
+[node name="Box34" parent="Room/Wall" unique_id=1568205536 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 3)
+is_wall = true
+cell = Vector3i(0, 3, 3)
+
+[node name="Box35" parent="Room/Wall" unique_id=1245394750 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 3)
+is_wall = true
+cell = Vector3i(0, 3, 4)
+
+[node name="Box36" parent="Room/Wall" unique_id=1580919624 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+is_wall = true
+cell = Vector3i(0, 2, 0)
+
+[node name="Box37" parent="Room/Wall" unique_id=20507555 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 2)
+is_wall = true
+cell = Vector3i(0, 2, 1)
+
+[node name="Box38" parent="Room/Wall" unique_id=649525132 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 2)
+is_wall = true
+cell = Vector3i(0, 2, 2)
+
+[node name="Box39" parent="Room/Wall" unique_id=1912651399 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 2)
+is_wall = true
+cell = Vector3i(0, 2, 3)
+
+[node name="Box40" parent="Room/Wall" unique_id=996781841 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 2)
+is_wall = true
+cell = Vector3i(0, 2, 4)
+
+[node name="Box41" parent="Room/Wall" unique_id=2006484603 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
+is_wall = true
+cell = Vector3i(0, 1, 0)
+
+[node name="Box42" parent="Room/Wall" unique_id=672701350 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1)
+is_wall = true
+cell = Vector3i(0, 1, 1)
+
+[node name="Box43" parent="Room/Wall" unique_id=312095514 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 1)
+is_wall = true
+cell = Vector3i(0, 1, 2)
+
+[node name="Box44" parent="Room/Wall" unique_id=624138669 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 1)
+is_wall = true
+cell = Vector3i(0, 1, 3)
+
+[node name="Box45" parent="Room/Wall" unique_id=1423167262 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 1)
+is_wall = true
+cell = Vector3i(0, 1, 4)
+
+[node name="Box46" parent="Room/Wall" unique_id=694957372 instance=ExtResource("5_5db3f")]
+is_wall = true
+
+[node name="Box47" parent="Room/Wall" unique_id=423615566 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+is_wall = true
+cell = Vector3i(0, 0, 1)
+
+[node name="Box48" parent="Room/Wall" unique_id=1808354244 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+is_wall = true
+cell = Vector3i(0, 0, 2)
+
+[node name="Box49" parent="Room/Wall" unique_id=1034836492 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+is_wall = true
+cell = Vector3i(0, 0, 3)
+
+[node name="Box50" parent="Room/Wall" unique_id=1665402682 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+is_wall = true
+cell = Vector3i(0, 0, 4)
+
+[node name="Wall2" parent="Room" unique_id=1792134342 instance=ExtResource("4_p7cwj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -1)
+dimensions = Vector3i(12, 1, 5)
+cell = Vector3i(0, -1, 3)
+
+[node name="Box" parent="Room/Wall2" unique_id=1869144259 instance=ExtResource("5_5db3f")]
+is_wall = true
+
+[node name="Box2" parent="Room/Wall2" unique_id=33797884 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+is_wall = true
+cell = Vector3i(0, 0, 1)
+
+[node name="Box3" parent="Room/Wall2" unique_id=960525632 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+is_wall = true
+cell = Vector3i(0, 0, 2)
+
+[node name="Box4" parent="Room/Wall2" unique_id=1800500140 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+is_wall = true
+cell = Vector3i(0, 0, 3)
+
+[node name="Box5" parent="Room/Wall2" unique_id=700915158 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+is_wall = true
+cell = Vector3i(0, 0, 4)
+
+[node name="Box6" parent="Room/Wall2" unique_id=941699800 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)
+is_wall = true
+cell = Vector3i(1, 0, 0)
+
+[node name="Box7" parent="Room/Wall2" unique_id=675489929 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 0)
+is_wall = true
+cell = Vector3i(1, 0, 1)
+
+[node name="Box8" parent="Room/Wall2" unique_id=1070798260 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 2, 0)
+is_wall = true
+cell = Vector3i(1, 0, 2)
+
+[node name="Box9" parent="Room/Wall2" unique_id=1491867415 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 3, 0)
+is_wall = true
+cell = Vector3i(1, 0, 3)
+
+[node name="Box10" parent="Room/Wall2" unique_id=1745887360 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 4, 0)
+is_wall = true
+cell = Vector3i(1, 0, 4)
+
+[node name="Box11" parent="Room/Wall2" unique_id=1925215880 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+is_wall = true
+cell = Vector3i(2, 0, 0)
+
+[node name="Box12" parent="Room/Wall2" unique_id=619149247 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1, 0)
+is_wall = true
+cell = Vector3i(2, 0, 1)
+
+[node name="Box13" parent="Room/Wall2" unique_id=1873227759 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2, 0)
+is_wall = true
+cell = Vector3i(2, 0, 2)
+
+[node name="Box14" parent="Room/Wall2" unique_id=2065921179 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 3, 0)
+is_wall = true
+cell = Vector3i(2, 0, 3)
+
+[node name="Box15" parent="Room/Wall2" unique_id=138748081 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 4, 0)
+is_wall = true
+cell = Vector3i(2, 0, 4)
+
+[node name="Box16" parent="Room/Wall2" unique_id=275153425 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 0)
+is_wall = true
+cell = Vector3i(3, 0, 0)
+
+[node name="Box17" parent="Room/Wall2" unique_id=2052184212 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1, 0)
+is_wall = true
+cell = Vector3i(3, 0, 1)
+
+[node name="Box18" parent="Room/Wall2" unique_id=130482770 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 2, 0)
+is_wall = true
+cell = Vector3i(3, 0, 2)
+
+[node name="Box19" parent="Room/Wall2" unique_id=432246664 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 3, 0)
+is_wall = true
+cell = Vector3i(3, 0, 3)
+
+[node name="Box20" parent="Room/Wall2" unique_id=435147669 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 4, 0)
+is_wall = true
+cell = Vector3i(3, 0, 4)
+
+[node name="Box21" parent="Room/Wall2" unique_id=257560435 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
+is_wall = true
+cell = Vector3i(4, 0, 0)
+
+[node name="Box22" parent="Room/Wall2" unique_id=717596329 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1, 0)
+is_wall = true
+cell = Vector3i(4, 0, 1)
+
+[node name="Box23" parent="Room/Wall2" unique_id=1210586020 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 2, 0)
+is_wall = true
+cell = Vector3i(4, 0, 2)
+
+[node name="Box24" parent="Room/Wall2" unique_id=1010790805 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 3, 0)
+is_wall = true
+cell = Vector3i(4, 0, 3)
+
+[node name="Box25" parent="Room/Wall2" unique_id=2009350229 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 4, 0)
+is_wall = true
+cell = Vector3i(4, 0, 4)
+
+[node name="Box26" parent="Room/Wall2" unique_id=1276885239 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 0)
+is_wall = true
+cell = Vector3i(5, 0, 0)
+
+[node name="Box27" parent="Room/Wall2" unique_id=98983325 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1, 0)
+is_wall = true
+cell = Vector3i(5, 0, 1)
+
+[node name="Box28" parent="Room/Wall2" unique_id=1642255760 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 2, 0)
+is_wall = true
+cell = Vector3i(5, 0, 2)
+
+[node name="Box29" parent="Room/Wall2" unique_id=466640245 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 3, 0)
+is_wall = true
+cell = Vector3i(5, 0, 3)
+
+[node name="Box30" parent="Room/Wall2" unique_id=1978853138 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 4, 0)
+is_wall = true
+cell = Vector3i(5, 0, 4)
+
+[node name="Box31" parent="Room/Wall2" unique_id=1042555833 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)
+is_wall = true
+cell = Vector3i(6, 0, 0)
+
+[node name="Box32" parent="Room/Wall2" unique_id=768299618 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1, 0)
+is_wall = true
+cell = Vector3i(6, 0, 1)
+
+[node name="Box33" parent="Room/Wall2" unique_id=333151045 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 2, 0)
+is_wall = true
+cell = Vector3i(6, 0, 2)
+
+[node name="Box34" parent="Room/Wall2" unique_id=1506479535 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 3, 0)
+is_wall = true
+cell = Vector3i(6, 0, 3)
+
+[node name="Box35" parent="Room/Wall2" unique_id=1941988624 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 4, 0)
+is_wall = true
+cell = Vector3i(6, 0, 4)
+
+[node name="Box36" parent="Room/Wall2" unique_id=1448653319 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 0)
+walkable = true
+is_wall = true
+cell = Vector3i(7, 0, 0)
+
+[node name="Box38" parent="Room/Wall2" unique_id=2030641642 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 2, 0)
+is_wall = true
+cell = Vector3i(7, 0, 2)
+
+[node name="Box39" parent="Room/Wall2" unique_id=1486761540 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 3, 0)
+is_wall = true
+cell = Vector3i(7, 0, 3)
+
+[node name="Box40" parent="Room/Wall2" unique_id=1566363999 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 4, 0)
+is_wall = true
+cell = Vector3i(7, 0, 4)
+
+[node name="Box41" parent="Room/Wall2" unique_id=578154429 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 0)
+is_wall = true
+cell = Vector3i(8, 0, 0)
+
+[node name="Box42" parent="Room/Wall2" unique_id=271918847 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1, 0)
+is_wall = true
+cell = Vector3i(8, 0, 1)
+
+[node name="Box43" parent="Room/Wall2" unique_id=1710778225 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 2, 0)
+is_wall = true
+cell = Vector3i(8, 0, 2)
+
+[node name="Box44" parent="Room/Wall2" unique_id=1737039484 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 3, 0)
+is_wall = true
+cell = Vector3i(8, 0, 3)
+
+[node name="Box45" parent="Room/Wall2" unique_id=1599438911 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 4, 0)
+is_wall = true
+cell = Vector3i(8, 0, 4)
+
+[node name="Box46" parent="Room/Wall2" unique_id=1594949861 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 0)
+is_wall = true
+cell = Vector3i(9, 0, 0)
+
+[node name="Box47" parent="Room/Wall2" unique_id=1436493211 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 1, 0)
+is_wall = true
+cell = Vector3i(9, 0, 1)
+
+[node name="Box48" parent="Room/Wall2" unique_id=671831923 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 2, 0)
+is_wall = true
+cell = Vector3i(9, 0, 2)
+
+[node name="Box49" parent="Room/Wall2" unique_id=1246889966 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 3, 0)
+is_wall = true
+cell = Vector3i(9, 0, 3)
+
+[node name="Box50" parent="Room/Wall2" unique_id=686324767 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 4, 0)
+is_wall = true
+cell = Vector3i(9, 0, 4)
+
+[node name="Box51" parent="Room/Wall2" unique_id=1907944897 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 0)
+is_wall = true
+cell = Vector3i(10, 0, 0)
+
+[node name="Box52" parent="Room/Wall2" unique_id=1663950022 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 1, 0)
+is_wall = true
+cell = Vector3i(10, 0, 1)
+
+[node name="Box53" parent="Room/Wall2" unique_id=455347486 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 2, 0)
+is_wall = true
+cell = Vector3i(10, 0, 2)
+
+[node name="Box54" parent="Room/Wall2" unique_id=473587683 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 3, 0)
+is_wall = true
+cell = Vector3i(10, 0, 3)
+
+[node name="Box55" parent="Room/Wall2" unique_id=1488298880 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 4, 0)
+is_wall = true
+cell = Vector3i(10, 0, 4)
+
+[node name="Box56" parent="Room/Wall2" unique_id=1740910576 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, 0)
+is_wall = true
+cell = Vector3i(11, 0, 0)
+
+[node name="Box57" parent="Room/Wall2" unique_id=1887863448 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 1, 0)
+is_wall = true
+cell = Vector3i(11, 0, 1)
+
+[node name="Box58" parent="Room/Wall2" unique_id=1562462349 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 2, 0)
+is_wall = true
+cell = Vector3i(11, 0, 2)
+
+[node name="Box59" parent="Room/Wall2" unique_id=1468035009 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 3, 0)
+is_wall = true
+cell = Vector3i(11, 0, 3)
+
+[node name="Box60" parent="Room/Wall2" unique_id=101965272 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 4, 0)
+is_wall = true
+cell = Vector3i(11, 0, 4)
+
+[node name="HangingPlatform2" parent="Room" unique_id=198381044 instance=ExtResource("4_p7cwj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 7, 0)
+cell = Vector3i(8, 0, 7)
+
+[node name="Box" parent="Room/HangingPlatform2" unique_id=835926929 instance=ExtResource("5_5db3f")]
+walkable = true
+keeps_height = true
+top_half_only = true
+
+[node name="Block2" parent="Room" unique_id=1461192491 instance=ExtResource("4_p7cwj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 1)
+dimensions = Vector3i(3, 2, 1)
+cell = Vector3i(0, 1, -1)
+
+[node name="Box" parent="Room/Block2" unique_id=1672420848 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
+cell = Vector3i(0, 1, 0)
+
+[node name="Box2" parent="Room/Block2" unique_id=1947454235 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1)
+cell = Vector3i(1, 1, 0)
+
+[node name="Box3" parent="Room/Block2" unique_id=1147068577 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+cell = Vector3i(2, 0, 0)
+
+[node name="Box4" parent="Room/Block2" unique_id=124673270 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 1)
+cell = Vector3i(2, 1, 0)
+
+[node name="Block" parent="Room" unique_id=1901855730 instance=ExtResource("4_p7cwj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, -1, 0)
+dimensions = Vector3i(1, 1, 2)
+cell = Vector3i(12, 0, -1)
+
+[node name="Box" parent="Room/Block" unique_id=565265036 instance=ExtResource("5_5db3f")]
+
+[node name="Wire" parent="Room/Block/Box" unique_id=1781246969 instance=ExtResource("11_r3n8r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.5, 1)
+face = 4
+connects_neg_x = true
+connects_up = true
+
+[node name="Box2" parent="Room/Block" unique_id=840963956 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+cell = Vector3i(0, 0, 1)
+
+[node name="LaserReceiver" parent="Room/Block/Box2" unique_id=1231238807 instance=ExtResource("10_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.5)
+face = 3
+connects_pos_y = true
+connects_neg_y = true
+connects_up = true
+connects_down = true
+
+[node name="Wire" parent="Room/Block/Box2" unique_id=1276286354 instance=ExtResource("11_r3n8r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1, 0.5)
+connects_neg_x = true
+connects_pos_y = true
+
+[node name="Wire2" parent="Room/Block/Box2" unique_id=1469897100 instance=ExtResource("11_r3n8r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.5, 1)
+face = 4
+connects_up = true
+connects_down = true
+
+[node name="Floor" parent="Room" unique_id=822146587 instance=ExtResource("4_p7cwj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, -1, 1)
+dimensions = Vector3i(1, 8, 1)
+cell = Vector3i(12, 1, -1)
+
+[node name="Box" parent="Room/Floor" unique_id=390818246 instance=ExtResource("5_5db3f")]
+walkable = true
+is_floor = true
+
+[node name="Wire" parent="Room/Floor/Box" unique_id=1611826410 instance=ExtResource("11_r3n8r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1, 0.5)
+connects_pos_y = true
+connects_neg_y = true
+
+[node name="Box2" parent="Room/Floor" unique_id=2130532954 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
+walkable = true
+is_floor = true
+cell = Vector3i(0, 1, 0)
+
+[node name="Wire" parent="Room/Floor/Box2" unique_id=1378211790 instance=ExtResource("11_r3n8r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1, 0.5)
+connects_pos_y = true
+connects_neg_y = true
+
+[node name="Box3" parent="Room/Floor" unique_id=739698487 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+walkable = true
+is_floor = true
+cell = Vector3i(0, 2, 0)
+
+[node name="Wire" parent="Room/Floor/Box3" unique_id=151758939 instance=ExtResource("11_r3n8r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1, 0.5)
+connects_pos_y = true
+connects_neg_y = true
+
+[node name="Box4" parent="Room/Floor" unique_id=1320468038 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3)
+walkable = true
+is_floor = true
+cell = Vector3i(0, 3, 0)
+
+[node name="Wire" parent="Room/Floor/Box4" unique_id=1453657230 instance=ExtResource("11_r3n8r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1, 0.5)
+connects_pos_y = true
+connects_neg_y = true
+
+[node name="Box5" parent="Room/Floor" unique_id=2034543764 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
+walkable = true
+is_floor = true
+cell = Vector3i(0, 4, 0)
+
+[node name="Wire" parent="Room/Floor/Box5" unique_id=1315141883 instance=ExtResource("11_r3n8r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1, 0.5)
+connects_pos_y = true
+connects_neg_y = true
+
+[node name="Box6" parent="Room/Floor" unique_id=1740798721 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5)
+walkable = true
+is_floor = true
+cell = Vector3i(0, 5, 0)
+
+[node name="Door" parent="Room/Floor/Box6" unique_id=2081144873 instance=ExtResource("6_ko8rk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1, 0.5)
+edge = 3
+connects_pos_x = true
+connects_pos_y = true
+connects_neg_y = true
+
+[node name="Box7" parent="Room/Floor" unique_id=1982611230 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6)
+walkable = true
+is_floor = true
+cell = Vector3i(0, 6, 0)
+
+[node name="Box8" parent="Room/Floor" unique_id=1048241306 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 7)
+walkable = true
+is_floor = true
+cell = Vector3i(0, 7, 0)
+
+[node name="Movable2" parent="Room" unique_id=271122038 instance=ExtResource("4_p7cwj")]
+dimensions = Vector3i(6, 9, 3)
+
+[node name="Box3" parent="Room/Movable2" unique_id=401543165 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2, 0)
+movable_3d_pos_x = true
+movable_3d_neg_x = true
+movable_3d_pos_y = true
+movable_3d_neg_y = true
+movable_2d_whole_face = true
+cell = Vector3i(2, 0, 2)
+
+[node name="Box2" parent="Room/Movable2" unique_id=105481944 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1, 8)
+movable_3d_pos_x = true
+movable_3d_neg_x = true
+movable_3d_pos_y = true
+movable_3d_neg_y = true
+movable_2d_whole_face = true
+cell = Vector3i(2, 8, 1)
+
+[node name="Box4" parent="Room/Movable2" unique_id=1061715175 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1, 0)
+movable_3d_pos_x = true
+movable_3d_neg_x = true
+movable_3d_pos_y = true
+movable_3d_neg_y = true
+movable_2d_whole_face = true
+cell = Vector3i(2, 0, 1)
+
+[node name="Box" parent="Room/Movable2" unique_id=1705675222 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 8)
+walkable = true
+movable_3d_pos_x = true
+movable_3d_neg_x = true
+movable_3d_pos_y = true
+movable_3d_neg_y = true
+cell = Vector3i(5, 8, 0)
+
+[node name="Box5" parent="Room/Movable2" unique_id=280366134 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 8)
+movable_3d_pos_x = true
+movable_3d_neg_x = true
+movable_3d_pos_y = true
+movable_3d_neg_y = true
+movable_2d_whole_face = true
+cell = Vector3i(2, 8, 0)
+
+[node name="Box6" parent="Room/Movable2" unique_id=1871516362 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+movable_3d_pos_x = true
+movable_3d_neg_x = true
+movable_3d_pos_y = true
+movable_3d_neg_y = true
+movable_2d_whole_face = true
+cell = Vector3i(2, 0, 0)
+
+[node name="Box7" parent="Room/Movable2" unique_id=2036086623 instance=ExtResource("5_5db3f")]
+
+[node name="LaserEmitter" parent="Room/Movable2/Box7" unique_id=1342087778 instance=ExtResource("13_ko8rk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.5, 0.5)
+always_on = true
+
+[node name="Block7" parent="Room" unique_id=1178004487 instance=ExtResource("4_p7cwj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, -1, 0)
+dimensions = Vector3i(1, 1, 2)
+cell = Vector3i(7, 0, -1)
+
+[node name="Box" parent="Room/Block7" unique_id=2027507104 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+cell = Vector3i(0, 0, 1)
+
+[node name="Box2" parent="Room/Block7" unique_id=1351904658 instance=ExtResource("5_5db3f")]
+
+[node name="HangingPlatform" parent="Room" unique_id=1521766799 instance=ExtResource("4_p7cwj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 6, 0)
+cell = Vector3i(7, 0, 6)
+
+[node name="Box" parent="Room/HangingPlatform" unique_id=521722810 instance=ExtResource("5_5db3f")]
+walkable = true
+keeps_height = true
+top_half_only = true
+
+[node name="Block3" parent="Room" unique_id=1079170633 instance=ExtResource("4_p7cwj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 4, 8)
+cell = Vector3i(10, 8, 4)
+
+[node name="Box" parent="Room/Block3" unique_id=823858689 instance=ExtResource("5_5db3f")]
+
+[node name="Block8" parent="Room" unique_id=1250358597 instance=ExtResource("4_p7cwj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 6)
+dimensions = Vector3i(6, 3, 5)
+cell = Vector3i(8, 6, 0)
+
+[node name="Box9" parent="Room/Block8" unique_id=810113118 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 2)
+cell = Vector3i(0, 2, 4)
+
+[node name="Box" parent="Room/Block8" unique_id=562137172 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 2)
+cell = Vector3i(1, 2, 1)
+
+[node name="Box8" parent="Room/Block8" unique_id=43978385 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)
+cell = Vector3i(1, 0, 0)
+
+[node name="Box2" parent="Room/Block8" unique_id=695800280 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 2, 2)
+cell = Vector3i(1, 2, 2)
+
+[node name="Box7" parent="Room/Block8" unique_id=1235863321 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1)
+cell = Vector3i(1, 1, 0)
+
+[node name="Box3" parent="Room/Block8" unique_id=1666991059 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 3, 2)
+cell = Vector3i(1, 2, 3)
+
+[node name="Box6" parent="Room/Block8" unique_id=2010499212 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 2)
+cell = Vector3i(1, 2, 0)
+
+[node name="Box4" parent="Room/Block8" unique_id=1532388674 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 4, 2)
+cell = Vector3i(1, 2, 4)
+
+[node name="Box5" parent="Room/Block8" unique_id=1198374573 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 0)
+cell = Vector3i(5, 0, 0)
+
+[node name="Box11" parent="Room/Block8" unique_id=995490961 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+cell = Vector3i(2, 0, 0)
+
+[node name="Walkable5" parent="Room" unique_id=1948534491 instance=ExtResource("4_p7cwj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, -1, 6)
+dimensions = Vector3i(3, 3, 1)
+cell = Vector3i(11, 6, -1)
+
+[node name="Box6" parent="Room/Walkable5" unique_id=1263789099 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 1)
+walkable = true
+cell = Vector3i(2, 1, 0)
+
+[node name="Box" parent="Room/Walkable5" unique_id=2114419734 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+walkable = true
+cell = Vector3i(0, 2, 0)
+
+[node name="Box3" parent="Room/Walkable5" unique_id=959474093 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
+walkable = true
+cell = Vector3i(2, 2, 0)
+
+[node name="Box7" parent="Room/Walkable5" unique_id=1039688555 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+walkable = true
+cell = Vector3i(2, 0, 0)
+
+[node name="Block15" parent="Room" unique_id=518975280 instance=ExtResource("4_p7cwj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, -1, 9)
+dimensions = Vector3i(4, 3, 4)
+cell = Vector3i(7, 9, -1)
+
+[node name="Box" parent="Room/Block15" unique_id=434745710 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
+cell = Vector3i(2, 2, 0)
+
+[node name="Box2" parent="Room/Block15" unique_id=720014184 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 1)
+cell = Vector3i(2, 1, 0)
+
+[node name="Box3" parent="Room/Block15" unique_id=263357751 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+cell = Vector3i(2, 0, 0)
+
+[node name="Box4" parent="Room/Block15" unique_id=1192156564 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)
+cell = Vector3i(1, 0, 0)
+
+[node name="Box5" parent="Room/Block15" unique_id=434042212 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 0)
+cell = Vector3i(3, 0, 0)
+
+[node name="Box6" parent="Room/Block15" unique_id=52475984 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 2)
+cell = Vector3i(1, 2, 0)
+
+[node name="Box7" parent="Room/Block15" unique_id=1430592010 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+cell = Vector3i(0, 2, 0)
+
+[node name="Box8" parent="Room/Block15" unique_id=11755105 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 2)
+cell = Vector3i(0, 2, 1)
+
+[node name="Box9" parent="Room/Block15" unique_id=1342178850 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 2)
+cell = Vector3i(0, 2, 2)
+
+[node name="Box10" parent="Room/Block15" unique_id=868082733 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 2)
+cell = Vector3i(0, 2, 3)
+
+[node name="LaserEmitter" parent="Room/Block15/Box10" unique_id=183598115 instance=ExtResource("13_ko8rk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.5, 0)
+always_on = true
+face = 5
+
+[node name="Walkable4" parent="Room" unique_id=38699424 instance=ExtResource("4_p7cwj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, -1, 9)
+cell = Vector3i(13, 9, -1)
+
+[node name="Box" parent="Room/Walkable4" unique_id=560907779 instance=ExtResource("5_5db3f")]
+walkable = true
+
+[node name="Walkable8" parent="Room" unique_id=451724902 instance=ExtResource("4_p7cwj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, -1, 9)
+cell = Vector3i(12, 9, -1)
+
+[node name="Box" parent="Room/Walkable8" unique_id=476383622 instance=ExtResource("5_5db3f")]
+walkable = true
+
+[node name="Block5" parent="Room" unique_id=805497980 instance=ExtResource("4_p7cwj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, -1, 11)
+cell = Vector3i(10, 11, -1)
+
+[node name="Box" parent="Room/Block5" unique_id=758369542 instance=ExtResource("5_5db3f")]
+
+[node name="HangingPlatform3" parent="Room" unique_id=335305243 instance=ExtResource("4_p7cwj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 6, 0)
+cell = Vector3i(6, 0, 6)
+
+[node name="Box" parent="Room/HangingPlatform3" unique_id=2024380150 instance=ExtResource("5_5db3f")]
+walkable = true
+keeps_height = true
+top_half_only = true
+
+[node name="HangingPlatform4" parent="Room" unique_id=1524423620 instance=ExtResource("4_p7cwj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 6, 0)
+cell = Vector3i(5, 0, 6)
+
+[node name="Box" parent="Room/HangingPlatform4" unique_id=6683421 instance=ExtResource("5_5db3f")]
+walkable = true
+keeps_height = true
+top_half_only = true
+
+[node name="Walkable6" parent="Room" unique_id=683589055 instance=ExtResource("4_p7cwj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 8)
+dimensions = Vector3i(3, 4, 2)
+cell = Vector3i(10, 8, 0)
+
+[node name="Box" parent="Room/Walkable6" unique_id=431668500 instance=ExtResource("5_5db3f")]
+
+[node name="Box2" parent="Room/Walkable6" unique_id=927413449 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+walkable = true
+cell = Vector3i(0, 0, 1)
+
+[node name="Box3" parent="Room/Walkable6" unique_id=598456985 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)
+cell = Vector3i(1, 0, 0)
+
+[node name="Box4" parent="Room/Walkable6" unique_id=743388715 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 0)
+walkable = true
+cell = Vector3i(1, 0, 1)
+
+[node name="Box5" parent="Room/Walkable6" unique_id=749003428 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+cell = Vector3i(2, 0, 0)
+
+[node name="Box6" parent="Room/Walkable6" unique_id=1225316872 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1, 0)
+walkable = true
+cell = Vector3i(2, 0, 1)
+
+[node name="Box7" parent="Room/Walkable6" unique_id=1255136285 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 1)
+cell = Vector3i(2, 1, 0)
+
+[node name="Box8" parent="Room/Walkable6" unique_id=632114890 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1, 1)
+walkable = true
+cell = Vector3i(2, 1, 1)
+
+[node name="Box9" parent="Room/Walkable6" unique_id=2074947415 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1)
+cell = Vector3i(1, 1, 0)
+
+[node name="Box10" parent="Room/Walkable6" unique_id=1728165134 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1)
+walkable = true
+cell = Vector3i(1, 1, 1)
+
+[node name="Box11" parent="Room/Walkable6" unique_id=533150798 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
+cell = Vector3i(0, 1, 0)
+
+[node name="Box12" parent="Room/Walkable6" unique_id=1490401557 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1)
+walkable = true
+cell = Vector3i(0, 1, 1)
+
+[node name="Box13" parent="Room/Walkable6" unique_id=417204409 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+cell = Vector3i(0, 2, 0)
+
+[node name="Box14" parent="Room/Walkable6" unique_id=278372476 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 2)
+walkable = true
+cell = Vector3i(0, 2, 1)
+
+[node name="Box15" parent="Room/Walkable6" unique_id=2048414933 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3)
+cell = Vector3i(0, 3, 0)
+
+[node name="Box16" parent="Room/Walkable6" unique_id=1230159222 instance=ExtResource("5_5db3f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 3)
+walkable = true
+cell = Vector3i(0, 3, 1)
 
 [node name="Sun" type="DirectionalLight3D" parent="." unique_id=1551773380]
 transform = Transform3D(0.97040796, 0.19780174, -0.13850231, 0.068258576, 0.32547945, 0.9430821, 0.23162296, -0.9246283, 0.30234617, 0, 0, 0)
